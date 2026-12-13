@@ -1,0 +1,129 @@
+/* Reflections run *over* a permanent gold leaf, including on anchor landings,
+   during a page turn and under prefers-reduced-motion. No page-sized filter. */
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+ :is(h2,h3):not(:has(.scroll-type),#studio-title),
+ :is(h2,h3) i,#studio-title a,
+ :is(h2,h3) .reveal-char,:is(h2,h3) .scroll-type:not(:has(.reveal-char)),
+ .album-caption em,.event-tabs button,.flow-item span,.dish-row em,.carta-tabs button>span,
+ .bottle-caption .maker,.promise>span,
+ .studio .studio-link a>span,.menu-heading>span,.mast .reserve,.flow-header .reserve,
+ .review-copy cite{
+   --surface:var(--leaf);
+   --gleam:linear-gradient(108deg,transparent 39%,#e9972c32 45%,#ffeca66e 49%,#fff5ceab 50%,#ffb5404b 51.5%,transparent 60%);
+   background-image:var(--gleam),var(--surface);
+   background-blend-mode:normal;
+   background-clip:text;-webkit-background-clip:text;
+   background-size:315% 100%,100% 100%;
+   background-repeat:no-repeat;
+   background-position:var(--wet-edge,0%) 50%,50% 50%;
+   -webkit-text-fill-color:transparent;
+ }
+ :is(h2,h3) i{background-position:var(--wet-edge,0%) 50%,65% 50%;background-size:315% 100%,137% 100%}
+ :is(.course-copy,.illustrated,.bottle-caption,.ring-title,.menu-heading,.contacts) :is(h2,h3){
+   -webkit-text-stroke:.009em #73350573
+ }
+ .course-copy h3,.illustrated h3,.bottle-caption h3,.ring-title h2,.menu-heading h2,
+ .contacts h3,.cellar-window h2{--surface:var(--leaf)}
+ .album-caption em,.event-tabs button,.dish-row em,.carta-tabs button>span,.bottle-caption .maker,
+ .promise>span,.menu-heading>span,.mast .reserve,
+ .review-copy cite,.studio .studio-link a>span{
+   --surface:var(--leaf-small)
+ }
+ .illustrated h3,.ring-title h2,.cellar-window h2{--surface:var(--leaf-small)}
+ .flow-item span,.flow-header .reserve,.mast.over-dark .reserve{
+   --surface:var(--leaf-light)
+ }
+ .carta-tabs button[aria-selected=true]>span{background-size:315% 100%,175% 100%}
+ .carta-tabs button>span,.event-tabs button,.flow-item span,.dish-row em,.illustrated h3,.album-caption em,.studio-link a>span{
+   transition:background-position .78s var(--ease),transform .42s var(--ease)
+ }
+ .carta-tabs button:is(:hover,:focus-visible)>span,.flow-item:is(:hover,:focus-visible) span,
+ .dish-row:is(:hover,:focus-visible) em,.event-tabs button:is(:hover,:focus-visible),
+ .studio-link a:is(:hover,:focus-visible)>span{
+   background-position:100% 50%,50% 50%
+ }
+ .dish-row[aria-pressed=true] em{background-size:315% 100%,125% 100%;font-style:italic}
+ .carta-tabs button>span,.flow-item span,.dish-row em,.album-caption em,.illustrated h3,.menu-heading h2{
+   padding-inline:.09em;margin-inline:-.09em
+ }
+ .carta-tabs button>span{display:inline-block;padding-block:.12em}
+ .flow-item span{padding-inline:.21em;margin-inline:0}
+ /* The moving letters share one register across the entire word. */
+ :is(h2,h3) .scroll-type .reveal-char{
+   background-size:315% 100%,var(--line-width,6em) 100%;
+   background-position:var(--wet-edge,0%) 50%,var(--letter-pos,0px) 50%;
+   padding:.07em;margin:-.07em;
+ }
+ .section-lead h2 .reveal-char,.history h3 .reveal-char{--surface:var(--leaf)}
+ .event-tabs button.inked-text:hover{-webkit-text-fill-color:transparent}
+ @media(max-width:740px){
+   .course-copy h3,.illustrated h3,.cellar-window h2,.bottle-caption h3.long-name,.studio .studio-link a>span{
+     --surface:var(--leaf-small)
+   }
+ }
+}
+.flow-header .short-signature{filter:none}
+.mast .signature .script path{stroke:#6837088a;stroke-width:.31px}
+.mast .signature .restaurant{stroke-width:.41px}
+@media (max-width:740px){
+ .mast .signature .script path{stroke-width:.45px}
+}
+#studio-title a{word-spacing:.018em}
+@media(min-width:741px) and (min-aspect-ratio:4/5){
+ #studio-title i{margin-left:.06em}
+}
+
+.footbar svg.footer-mark{display:block;width:183px;height:auto}
+@media (forced-colors:active),print{
+ :is(h2,h3,h2 *,h3 *,.reserve,.event-tabs button,.carta-tabs button>span,.flow-item span,.dish-row em,
+ .album-caption em,.maker,.promise>span,.studio-link a>span,.menu-heading span,.eyebrow,cite){
+   -webkit-text-fill-color:currentColor!important;background-image:none!important
+ }
+}
+
+/* The closing signature returns to the vineyard. */
+.contacts{padding-top:clamp(107px,17svh,240px);min-height:min(960px,92svh);justify-content:flex-start;scroll-margin-top:var(--bar)}
+.villa-mark>a{display:block;width:min(87%,527px);margin:auto}
+.villa-mark .footer-mark{display:block;width:100%;height:auto}
+.contacts .footbar{margin-inline:var(--gutter);padding:clamp(35px,5.4svh,82px) 0 clamp(154px,23svh,374px);flex-direction:column;gap:clamp(19px,4svh,56px);text-align:center}
+.contacts .footbar:before,.contacts .footbar:after{width:calc(50% - clamp(61px,5.4vw,103px))}
+.contacts .footbar .rosette{width:clamp(112px,10.5vw,195px)}
+.contacts .final-hills{height:clamp(240px,28vw,62%);min-height:0}
+.contacts .near-hills{opacity:calc(.62 * var(--draw,1))}
+.contacts .far-hills{opacity:calc(.23 * var(--draw,1))}
+.contacts .evening-flight{bottom:22%}
+@media(max-width:820px),(max-aspect-ratio:85/100){
+ .contacts{margin:0;min-height:auto;padding-top:max(13svh,102px)}
+ .villa-mark{width:min(98%,480px)}
+ .contacts .footbar{padding:32px 0 max(155px,22svh);gap:24px;margin-inline:var(--edge)}
+ .contacts .final-hills{height:242px}
+}
+
+/* The display italic overhangs its advance. Give the painted area space for
+   accents, f, j and the final right curve without changing word spacing. */
+:is(h2,h3) i,.promise>span,.album-caption em,.event-tabs button,.bottle-caption .maker,.studio-link a>span{
+ padding-inline:.13em;margin-inline:-.13em;
+}
+:is(h2,h3) i,.promise>span,.album-caption em,.review-copy cite{padding-block:.09em}
+.album-caption em{margin-block:-.09em}
+:is(h2,h3) .scroll-type .reveal-char{padding:.125em .17em;margin:-.125em -.17em}
+.illustrated h3,.menu-heading h2,.dish-row em,.carta-tabs button>span{padding-inline:.145em;margin-inline:-.145em;line-height:1.2}
+.illustrated h3{line-height:1.14}
+.dish-row em{padding-block:.045em}
+.flow-item span{padding-block:.045em}
+.chef-chapter .brigade-title h2,.events-copy h2,.philosophy h3,.course-copy h3,.section-lead h2,.house-copy h2,
+ .guest-heading h2,.history h3,.studio h2{padding-block:.085em}
+.events-copy h2 i,.philosophy h3 i,.studio h2 i{padding-block:.04em .185em;margin-block:-.04em -.12em}
+#studio-title a{display:inline-block;padding:.06em .1em .2em;margin:-.06em -.1em -.13em}
+.cellar-copy .bottle-caption h3{padding-block:.08em .14em}
+.bottle-caption .maker{padding-block:.08em .11em}
+@media(min-width:821px) and (min-aspect-ratio:85/100){
+ .reception h2{margin-inline-start:-.13em}
+}
+:is(.course-copy,.events-copy,.philosophy) :is(h2,h3){padding-inline:.12em;margin-inline:-.12em}
+@media(max-width:370px){
+ .course-copy .pairing{font-size:.957rem;gap:.45em}
+ .carta-tabs button{font-size:4.7cqw}
+ :lang(en) .carta-tabs button{font-size:4.1cqw}
+ .dish-row em{max-width:87%}
+}

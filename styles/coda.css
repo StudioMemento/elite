@@ -1,0 +1,33 @@
+.studio,.contacts{color:var(--ink);position:relative}
+.studio{text-align:center;display:flex;flex-direction:column;justify-content:center;padding:clamp(86px,12svh,176px) var(--edge) 3svh;isolation:isolate}
+.studio .small{color:var(--gold);display:block;margin-bottom:2.5svh}
+.studio h2{font-size:clamp(3.4rem,min(9.6vw,16svh),11.5rem)}
+.studio h2 i{color:var(--gold)}
+.social-reel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%;width:min(94%,131svh,1490px);margin:3svh auto 0}
+.studio-link{position:relative;text-align:center}
+.studio-link a{display:block;position:relative}
+.social-arch{position:relative;width:min(100%,36svh,395px);margin:auto;aspect-ratio:1}
+.social-seal{width:100%;height:auto;aspect-ratio:1;transition:opacity .43s,transform .52s var(--ease)}
+.studio-link a:is(:hover,:focus-visible) .social-seal{transform:scale(1.05) rotate(-1.6deg)}
+.studio-link a>span{margin-top:13px;display:inline-flex;align-items:center;gap:.32em;font:italic 400 clamp(1.65rem,2.7vw,3rem)/1.22 var(--serif);letter-spacing:-.03em}
+.studio-link a svg{transition:transform .35s var(--ease);color:var(--gold);width:.59em;height:.59em}
+.studio-link a:hover svg{transform:translate(3px,-3px)}
+.contacts{padding:clamp(92px,14svh,172px) 0 0;isolation:isolate;display:flex;flex-direction:column;justify-content:center;overflow:clip}
+.contacts-top{padding:0 0 clamp(95px,17svh,205px);margin:0 var(--gutter);align-items:start}
+.contacts h2{font-size:clamp(3.7rem,7.3vw,9rem)}
+.contacts h3,.contact-phone,.where{color:var(--gold)}
+.footbar{display:flex;align-items:center;justify-content:space-between;font-size:.94rem;margin:0 var(--edge);border-top:1px solid var(--line);padding:clamp(32px,5svh,94px) 0 max(7svh,60px)}
+@media(max-width:740px),(max-aspect-ratio:3/4){
+ .studio{padding-bottom:4svh}.studio h2{font-size:clamp(2.8rem,14vw,6.2rem)}.studio h2 i{display:block}
+ .social-reel{grid-template-columns:1fr;gap:max(1.75svh,13px);width:min(100%,450px)}
+ .studio-link{text-align:left}
+ .studio-link a{display:grid;grid-template-columns:37% 1fr;column-gap:5%;align-items:center}
+ .studio-link a>span{margin:0;justify-self:start;font-size:clamp(1.34rem,6.1vw,1.96rem)}
+ .studio-link .social-arch{width:100%}
+ .studio-link a:is(:focus-visible,:hover) .social-seal{transform:scale(1.02)}
+
+ .footbar{flex-direction:column;gap:23px;text-align:center;padding:42px 0 66px}
+ .contacts-top{gap:46px;padding-bottom:11svh}
+}
+
+.section-lead .chapter-art{margin-top:1.6svh}

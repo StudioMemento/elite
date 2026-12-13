@@ -1,0 +1,42 @@
+/* A single piece of stationery. Only the light moves under its grain. */
+.continuum{position:fixed;inset:0;pointer-events:none;overflow:hidden;isolation:isolate;z-index:-1;
+ background:radial-gradient(ellipse 96% 105% at 48% 41%,#f9efd9 0%,var(--paper) 60%,#e8d4b6 100%)}
+.paper-fibre{position:absolute;inset:0;background:url("/media/art/grana.webp") repeat;opacity:.066}
+[data-chapter]{position:relative;isolation:isolate}
+[data-chapter]:focus,.house-copy:focus,#galleria:focus{outline:none}
+.vine-links{position:absolute;inset:0 0 auto;z-index:3;pointer-events:none}
+/* All the following values belong to individual objects, never to the page. */
+.phrasing>*,.cellar-copy>*{
+  opacity:calc(1 - var(--rise,0));translate:0 calc(var(--rise,0) * 44px - var(--leave,0) * 12px);
+}
+.phrasing>p:last-child,.phrasing>blockquote,.cellar-copy>.bottle-caption,.phrasing>.rule-link{
+  opacity:calc(1 - var(--late,0));translate:0 calc(var(--late,0) * 28px);
+}
+.phrasing h2,.phrasing h3,.cellar-window h2{
+  transform-origin:50% 92%;transform:perspective(850px) rotateX(calc(var(--rise,0) * 41deg));
+}
+.phrasing h2 i,.phrasing h3 i{position:relative;top:calc(var(--late,0) * .17em)}
+[data-form=print] img{scale:calc(1.043 + var(--rise,0) * .135);translate:0 calc(-1.9% * var(--drift,0))}
+.dining-photo,.event-picture{
+  --side:1;
+  translate:calc(var(--side) * var(--rise,0) * 7vw) calc(var(--rise,0) * 10svh - var(--leave,0) * 3svh);
+  transform:perspective(1550px) rotateY(calc(var(--side) * var(--rise,0) * -19deg)) rotateZ(calc(var(--side) * var(--rise,0) * 4deg));
+  scale:calc(1 - var(--rise,0) * .22);
+  transform-origin:50% 80%
+}
+.studio-link{
+  --hand:1;
+  translate:calc(var(--rise,0) * var(--hand) * -4vw) calc(10svh * var(--rise,0) - 3svh * var(--leave,0));
+  rotate:calc(var(--hand) * var(--rise,0) * -10deg);
+  transform:perspective(1200px) rotateY(calc(var(--hand) * var(--rise,0) * 28deg));
+  scale:calc(1 - var(--rise,0)*.20);transform-origin:50% 89%
+}
+.studio-link:nth-child(2){--hand:0}
+.studio-link:nth-child(3){--hand:-1}
+.studio-link a span{opacity:calc(1 - var(--rise,0))}
+@media(max-width:820px),(max-aspect-ratio:85/100){
+ .dining-photo,.event-picture{translate:calc(var(--side) * var(--rise,0) * 4vw) calc(8svh * var(--rise,0))}
+}
+@media(prefers-reduced-motion:reduce){
+  .phrasing>*,.cellar-copy>*,[data-form=print] img,.dining-photo,.event-picture,.studio-link{transform:none;rotate:none;translate:none;scale:none}
+}

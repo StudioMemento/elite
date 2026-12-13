@@ -1,0 +1,69 @@
+/* The engraving shares the paper and the foot of the glass. */
+.cellar{width:100%;max-width:none;scroll-margin-top:calc(var(--bar)*.73);margin-top:clamp(72px,12svh,148px)}
+.wine-browser{text-align:center;width:100%;position:relative}
+.cellar-window{height:clamp(340px,73svh,70vw);container-type:size;position:relative;overflow:hidden;isolation:isolate}
+.vault{position:absolute;inset:0;pointer-events:none;opacity:var(--draw,1);
+ mask-image:radial-gradient(ellipse at 50% 30%,transparent calc(var(--rise,0)*110% - 35%),black calc(var(--rise,0)*110%))}
+.vault img,.vault canvas{position:absolute;width:100%;height:100%;max-width:none;inset:0}
+.vault img{visibility:hidden}
+.cellar-window h2{position:absolute;top:3.4%;left:0;width:100%;font-size:min(10.3cqh,8.5vw);
+ letter-spacing:-.047em;line-height:1.2;opacity:var(--draw,1);translate:0 calc(var(--rise,0)*26px)}
+.pour,.decant{position:absolute;left:50%;bottom:7%;width:min(132cqh,118vw);height:auto;max-width:none;
+ aspect-ratio:3/2;translate:-50% 0;opacity:calc(1 - var(--late,0));pointer-events:none}
+.wine-gesture{position:absolute;inset:22% 24% 10%;touch-action:pan-y;border-radius:20%}
+.cellar-copy{position:relative;margin:-2.3svh auto 0;width:100%;padding-top:.15svh}
+.bottle-caption{display:grid;grid-template-columns:100%;align-items:center;position:relative;width:94%;margin-inline:auto}
+.bottle-caption>div{grid-area:1/1;visibility:hidden}
+.bottle-caption>div[aria-hidden=false]{visibility:visible;animation:serve-caption .61s var(--ease)}
+.bottle-caption h3{margin:auto;padding:.02em .08em;font-size:clamp(1.7rem,min(3.2vw,4.85svh),4.6rem);line-height:1.14;letter-spacing:-.041em}
+.bottle-caption .maker{font:italic 400 clamp(1.15rem,min(2.05vw,3.2svh),2.6rem)/1.31 var(--serif);margin-top:.11em;letter-spacing:-.02em}
+@keyframes serve-caption{from{opacity:0;transform:translateY(.58em)}}
+.wine-rail{--pitch:13.9vw;--size:clamp(92px,min(14vw,15.4svh),259px);position:relative;isolation:isolate;overflow:clip;
+ margin-top:.56svh;height:calc(var(--size) + 28px);cursor:grab;touch-action:pan-y;user-select:none}
+.wine-rail:before{content:"";position:absolute;inset:auto 0 17px;height:7px;opacity:.53;background:var(--ink-rule) center/100% 100% no-repeat;z-index:-1}
+.bottle-slot{position:absolute;left:50%;bottom:0;display:grid;align-items:end;justify-items:center;transform-origin:50% calc(100% - 21px);
+ width:var(--pitch);padding:4px 0 20px;touch-action:pan-y}
+.bottle-slot img{height:var(--size);width:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(3px 4px 2px #48280b35);
+ transition:translate .5s var(--ease);pointer-events:none}
+.wine-rail:active,.wine-rail:active button{cursor:grabbing}
+.bottle-slot:is(:hover,:focus-visible) img{translate:0 -4px}
+.bottle-slot:after{content:"";height:8px;position:absolute;bottom:7px;left:22%;width:56%;background:var(--ink-rule) center/100% 100% no-repeat;scale:0 1;transition:scale .52s var(--ease)}
+.bottle-slot[aria-pressed=true]:after{scale:1 1}
+@media(min-aspect-ratio:2/1){
+ .cellar-window{height:clamp(73svh,36vw,78svh)}
+ .cellar-copy{margin-top:-2.2svh}
+}
+@media(max-aspect-ratio:1/1){
+ .cellar-window{height:clamp(96vw,62svh,122vw)}
+ .cellar-window h2{font-size:min(13.45vw,12.25cqh);top:4.7%}
+ .pour,.decant{bottom:12%;width:min(122vw,119cqh);transform-origin:50% 89.125%;
+   transform:scale(calc(1.185 - .185*var(--lift,0)))}
+ .wine-gesture{inset:26% 3% 15%}
+ .cellar-copy{padding-top:0;margin-top:-4.35svh}
+ .bottle-caption h3{max-width:100%;font-size:clamp(1.45rem,6.35vw,2.52rem)}
+ .bottle-caption .maker{font-size:clamp(1.11rem,4.62vw,1.72rem)}
+ .wine-rail{--pitch:21vw;--size:clamp(91px,min(32vw,15.45svh),172px);margin-top:2svh}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .cellar-window{height:max(74svh,37vw)}
+}
+
+/* Each chisel floats inside the margins of the continuous paper. */
+.wine-step{
+  --inlay:clamp(50px,3.8vw,72px);--space:max(var(--edge),calc((100vw - 1660px)/2));
+  position:absolute;z-index:3;top:54%;translate:0 -50%;
+  width:var(--inlay);height:var(--inlay);border-radius:50%;
+  color:#612d0e;opacity:var(--draw,1);touch-action:manipulation;
+  background:radial-gradient(closest-side,#f8ebd4d9,#fbebd294 67%,transparent 100%)
+}
+.wine-step svg{width:39%;height:39%;transition:transform .35s var(--ease)}
+.wine-prev{left:var(--space);--bias:-2px}
+.wine-next{right:var(--space);--bias:2px}
+.wine-step:before{inset:-1.5%;opacity:1}
+.wine-step:is(:hover,:focus-visible) svg{transform:translateX(var(--bias)) scale(1.09)}
+.wine-step:active svg{transform:scale(.88)}
+.wine-step:focus-visible{outline-offset:2px}
+@media(max-aspect-ratio:1/1){
+ .wine-step{--inlay:clamp(44px,9vw,54px);top:56%}
+ .wine-gesture{inset-inline:calc(var(--edge) + clamp(44px,9vw,54px))}
+}

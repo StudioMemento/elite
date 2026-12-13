@@ -1,0 +1,101 @@
+/* The vineyard moves with the paper. Only the small photo and its halo
+   rise against the landscape on their way into the album. */
+.prologue{text-align:center}
+.prologue-stage{height:100svh;min-height:360px;position:relative;isolation:isolate}
+.panorama,.panorama picture,.gallery{position:absolute;inset:0;width:100%;height:100%}
+.panorama{height:108%;border-radius:0 0 50% 50% / 0 0 7.5% 7.5%;overflow:hidden;background:radial-gradient(ellipse at 48% 63%,#fff5cd,#feeac4 50%,#eacda7 100%);transform-origin:54% 60%;pointer-events:none}
+.panorama img{position:absolute;width:100%;height:min(100%,calc(51vw + 8svh));bottom:0;object-fit:fill;mask-image:linear-gradient(transparent 1%,#0003 18%,#000b 35%,black 46%)}
+.panorama:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#180e06b3,transparent 19%),radial-gradient(ellipse at 50% 44%,transparent 55%,#89552817 94%)}
+.haze,.sunlight{position:absolute;inset:0;pointer-events:none}
+.sunlight{inset:-12% -30%;background:radial-gradient(ellipse at 45% 51%,#fff9e470,transparent 59%),linear-gradient(120deg,transparent 24%,#fffed646 37%,transparent 52%);animation:sunbeam 16s ease-in-out infinite alternate}
+.haze{top:51%;height:23%;background:radial-gradient(ellipse 64% 59% at 56% 64%,#fffad570 0%,#ffe8ba40 27%,transparent 54%);animation:mist 19s ease-in-out infinite alternate}
+@keyframes sunbeam{from{opacity:.42;transform:translateX(-5%)}to{opacity:.94;transform:translateX(4%)}}
+@keyframes mist{from{transform:translate3d(-12%,0,0);opacity:.28}to{transform:translate3d(9%,4%,0);opacity:.93}}
+.promise{position:fixed;pointer-events:none;left:var(--edge);right:var(--edge);margin-top:clamp(12px,2.1svh,30px);font:italic 400 clamp(1.2rem,1.96vw,2.4rem)/1.35 var(--serif);letter-spacing:-.026em}
+.begin{position:absolute;bottom:0;left:50%;transform:translateX(-50%);white-space:nowrap;display:flex;flex-direction:column;align-items:center;color:#fff4d8;text-shadow:0 1px 5px #341c0c;gap:12px;padding:12px 24px 0;z-index:4;font-size:.81rem}
+.begin span{width:1px;height:clamp(30px,6svh,90px);background:#fff3d876;overflow:hidden}
+.begin span:after{content:"";display:block;width:100%;height:80%;background:#fffae5;animation:drop 2.8s var(--ease) infinite}
+@keyframes drop{from{transform:translateY(-110%)}to{transform:translateY(145%)}}
+.villa-album{position:relative;isolation:isolate;padding-top:var(--tools-top,70svh)}
+.gallery{touch-action:pan-y pinch-zoom;cursor:grab;user-select:none;z-index:2}
+.gallery[inert],.begin[inert],.album-tools[inert]{pointer-events:none}
+.gallery:active{cursor:grabbing}
+.villa-slide{position:absolute;left:0;top:0;overflow:hidden;pointer-events:none;visibility:hidden;background:#d3b693}
+.villa-slide img{height:100%;width:100%;object-fit:cover;pointer-events:none}
+.album-tools{opacity:0}
+.album-tools{position:relative;width:max-content;max-width:100%;left:0;right:0;margin:auto;z-index:4}
+.album-controls,.album-options,.pause{display:flex;gap:clamp(12px,2vw,40px);align-items:center;justify-content:center}
+.album-caption{display:flex;align-items:center;flex-direction:column;gap:4px;min-width:min(54vw,320px)}
+.album-caption em{font:italic 400 clamp(1.25rem,2vw,2.25rem)/1.32 var(--serif);letter-spacing:-.025em;max-width:60vw}
+.album-caption .small{font-size:.76rem;color:var(--gold)}
+.album-options{gap:4px;margin-top:1svh}
+.pause{width:42px;height:44px}
+@media(max-aspect-ratio: 14/10) and (min-aspect-ratio: 9/10){
+ .panorama img{height:100%;object-fit:cover;object-position:70% 50%}
+}
+@media(min-aspect-ratio: 245/100){
+ .panorama img{object-fit:cover;object-position:50% 65%}
+ .promise{font-size:min(4svh,2.1rem)}
+}
+@media(max-aspect-ratio: 9/10){
+ .panorama img{object-fit:cover;height:100%;object-position:center 73%}
+ .panorama:after{background:linear-gradient(0deg,#190f07bf,transparent 21%)}
+ .promise{font-size:clamp(1.08rem,4.35vw,1.9rem);margin-top:2svh}
+ .album-caption em{font-size:clamp(1.15rem,4.5vw,1.65rem)}
+ .album-caption .small{font-size:.75rem}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .promise{font-size:1.05rem;margin-top:1svh}
+ .album-controls{gap:10px}
+ .album-caption{min-width:0}.album-caption em{font-size:1rem}
+ .album-tools{display:flex;align-items:center;gap:3vw}
+ .album-options{margin:0}.album-options .rule-link{font-size:.87rem}
+ .begin{font-size:.75rem;gap:4px}.begin span{height:22px}
+}
+
+.panorama picture{transform-origin:53% 70%}
+.panorama:not(.asleep) picture{will-change:transform}
+.panorama img{animation:breathe-in 13s ease-in-out infinite alternate;transform-origin:48% 80%}
+.pollen{position:absolute;inset:0;pointer-events:none;z-index:1}
+.pollen i{position:absolute;border-radius:50%;aspect-ratio:1;background:#fff2c2;box-shadow:0 0 6px 2px #ffd78b8c;animation:lift 12s linear infinite}
+@keyframes lift{0%,100%{opacity:0}32%,62%{opacity:.9}to{transform:translate(5vw,-14svh)}}
+.script path:first-child{clip-path:inset(-50%);animation:sign-in 1.75s cubic-bezier(.5,.02,.15,1) both;transform-box:fill-box}
+@keyframes sign-in{0%{clip-path:inset(-50% 101% -50% -50%)}100%{clip-path:inset(-50% -50% -50% -50%)}}
+.script path:nth-child(2){animation:letters-in 1.6s ease both}
+@keyframes letters-in{0%,30%{filter:blur(8px);fill-opacity:0}to{filter:none;fill-opacity:1}}
+/* One complete silhouette grows from the valley. The contour sits outside
+   the print so the room is visible from the first moment of its entrance. */
+.portal-paint{position:absolute;top:0;left:0;z-index:3;transform-origin:0 0;width:0;height:0;pointer-events:none;opacity:0}
+.panorama.asleep *,.navigating .panorama *{animation-play-state:paused!important}
+.wind{position:absolute;inset:0;pointer-events:none;perspective:960px;isolation:isolate}
+.sun-columns{position:absolute;inset:-18% -45% -16%;opacity:.37;background:linear-gradient(112deg,transparent 35%,#fff5cf3b 40%,transparent 42%,#fffbd9a3 47%,#fffedd1b 50%,transparent 51%,#fffcdd60 52%,transparent 64%);mask-image:radial-gradient(ellipse 49% 45% at 50% 50%,black 37%,transparent);animation:move-light 11s ease-in-out infinite alternate}
+.valley-fog{position:absolute;left:2%;top:63%;width:83%;height:21%;opacity:.52;
+ background:radial-gradient(ellipse 32% 21% at 37% 56%,#fff2dabb,transparent),
+ radial-gradient(ellipse 43% 16% at 69% 50%,#fff7ddbf,transparent),
+ radial-gradient(ellipse 22% 12% at 35% 36%,#fff6daa1,transparent);
+ animation:mist-drift 14s ease-in-out infinite alternate}
+.valley-fog.far{top:56%;left:18%;opacity:.48;animation-duration:19s;animation-direction:alternate-reverse}
+@keyframes move-light{from{transform:translateX(-11%) skew(-9deg)}to{transform:translateX(9%) skew(6deg)}}
+@keyframes mist-drift{0%{transform:translate3d(-18%,8%,0) scale(.91)}to{transform:translate3d(22%,-12%,0) scale(1.12)}}
+@keyframes breathe-in{from{transform:scale(1.007)}to{transform:scale(1.085) translateX(.78%)}}
+@media(max-aspect-ratio:9/10){
+ .valley-fog{top:64%;height:18%}
+}
+@media(max-height:500px){.promise .flourish{display:none}}
+
+.villa-slide img{transform-origin:50% 50%}
+.villa-slide.on-paper{visibility:visible}
+.villa-album.in-view .villa-slide.on-paper,
+.villa-album.in-view .villa-slide.on-paper img{will-change:transform}
+.house-copy{position:relative;width:min(87%,1100px);margin:clamp(72px,13svh,148px) auto 0;scroll-margin-top:clamp(115px,20svh,240px)}
+.house-copy .small{color:var(--gold);margin-bottom:clamp(14px,2.1svh,32px)}
+.house-copy h2{font-size:clamp(3.2rem,min(8.35vw,13.2svh),11rem);line-height:.98}
+.house-copy i{color:var(--gold)}
+.house-copy p:last-child{max-width:45ch;margin:clamp(20px,3.8svh,48px) auto 0;text-wrap:pretty;font-size:clamp(1.05rem,1.45vw,1.38rem)}
+@media(max-width:740px){
+ .house-copy h2{font-size:clamp(2.9rem,12.9vw,5.6rem)}
+ .house-copy{width:84%}
+ .house-copy p:last-child{font-size:1rem}
+}
+
+.arch-vine{position:absolute;inset:0 auto auto 0;opacity:0;width:332px;height:236px;max-width:none;transform-origin:0 0;z-index:3;pointer-events:none}

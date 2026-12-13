@@ -1,0 +1,396 @@
+{
+  "villa": [
+    {
+      "id": "e1",
+      "title": "Il portale intarsiato",
+      "wide": "/media/e1.webp",
+      "portrait": "/media/e1-v.webp",
+      "frame": "/media/frames/e1-800.webp",
+      "frameSmall": "/media/frames/e1-420.webp"
+    },
+    {
+      "id": "e2",
+      "title": "Il vialetto sotto il platano",
+      "wide": "/media/e2.webp",
+      "portrait": "/media/e2-v.webp",
+      "frame": "/media/frames/e2-800.webp",
+      "frameSmall": "/media/frames/e2-420.webp"
+    },
+    {
+      "id": "e3",
+      "title": "La villa e l’ala bassa",
+      "wide": "/media/e3.webp",
+      "portrait": "/media/e3-v.webp",
+      "frame": "/media/frames/e3-800.webp",
+      "frameSmall": "/media/frames/e3-420.webp"
+    },
+    {
+      "id": "e4",
+      "title": "L’olivo in giardino",
+      "wide": "/media/e4.webp",
+      "portrait": "/media/e4-v.webp",
+      "frame": "/media/frames/e4-800.webp",
+      "frameSmall": "/media/frames/e4-420.webp"
+    },
+    {
+      "id": "e5",
+      "title": "La villa dall’alto",
+      "wide": "/media/e5.webp",
+      "portrait": "/media/e5-v.webp",
+      "frame": "/media/frames/e5-800.webp",
+      "frameSmall": "/media/frames/e5-420.webp"
+    },
+    {
+      "id": "i1",
+      "title": "Il banco d’accoglienza",
+      "wide": "/media/i1.webp",
+      "portrait": "/media/i1-v.webp",
+      "frame": "/media/frames/i1-800.webp",
+      "frameSmall": "/media/frames/i1-420.webp"
+    },
+    {
+      "id": "i2",
+      "title": "La sala principale",
+      "wide": "/media/i2.webp",
+      "portrait": "/media/i2-v.webp",
+      "frame": "/media/frames/i2-800.webp",
+      "frameSmall": "/media/frames/i2-420.webp"
+    },
+    {
+      "id": "i3",
+      "title": "Il coperto alla finestra",
+      "wide": "/media/i3.webp",
+      "portrait": "/media/i3-v.webp",
+      "frame": "/media/frames/i3-800.webp",
+      "frameSmall": "/media/frames/i3-420.webp"
+    },
+    {
+      "id": "i4",
+      "title": "Oltre l’arco",
+      "wide": "/media/i4.webp",
+      "portrait": "/media/i4-v.webp",
+      "frame": "/media/frames/i4-800.webp",
+      "frameSmall": "/media/frames/i4-420.webp"
+    },
+    {
+      "id": "i5",
+      "title": "Luce della sera",
+      "wide": "/media/i5.webp",
+      "portrait": "/media/i5-v.webp",
+      "frame": "/media/frames/i5-800.webp",
+      "frameSmall": "/media/frames/i5-420.webp"
+    }
+  ],
+  "chef": [
+    {
+      "id": "chef1",
+      "title": "La raccolta nell’orto",
+      "alt": "Lo chef raccoglie erbe tra aiuole rialzate, radicchio e vialetti di ghiaia.",
+      "photo": "/media/chef1.webp"
+    },
+    {
+      "id": "chef2",
+      "title": "Il brodo al banco",
+      "alt": "Lo chef filtra il brodo di mela al banco mentre la brigata prepara gli ingredienti.",
+      "photo": "/media/chef2.webp"
+    },
+    {
+      "id": "chef3",
+      "title": "La brigata al pass",
+      "alt": "La sous-chef e un giovane cuoco si sorridono durante l’assaggio del brodo al pass.",
+      "photo": "/media/chef3.webp"
+    }
+  ],
+  "events": [
+    {
+      "id": "evento1",
+      "title": "L’arrivo in villa",
+      "alt": "Gli ospiti vengono accolti davanti al portale in noce della villa.",
+      "photo": "/media/evento1.webp"
+    },
+    {
+      "id": "evento2",
+      "title": "La cloche alla finestra",
+      "alt": "Il maître solleva la cloche d’argento e rivela la trota sul piatto verde e oro al tavolo vicino alla finestra.",
+      "photo": "/media/evento2.webp"
+    },
+    {
+      "id": "evento3",
+      "title": "Il brindisi in sala",
+      "alt": "Gli ospiti brindano nella sala con la boiserie verde e l’arco sullo sfondo.",
+      "photo": "/media/evento3.webp"
+    }
+  ],
+  "courses": [
+    {
+      "id": "capesante",
+      "name": "Capesante alla piastra",
+      "category": "Antipasto",
+      "description": "Cavolfiore arrostito e burro al mandarino",
+      "wineId": "brut",
+      "plate": "/media/piatto-capesante.webp"
+    },
+    {
+      "id": "risotto",
+      "name": "Risotto alla Ribolla Gialla",
+      "category": "Primo",
+      "description": "Carnaroli, porro arrostito e burro di malga",
+      "wineId": "friulano",
+      "plate": "/media/piatto-risotto.webp"
+    },
+    {
+      "id": "trota",
+      "name": "Trota alla brace",
+      "category": "Secondo di pesce",
+      "description": "Acetosella e brodo limpido di mela",
+      "wineId": "friulano",
+      "plate": "/media/piatto-trota.webp"
+    },
+    {
+      "id": "cervo",
+      "name": "Sella di cervo al ginepro",
+      "category": "Secondo di carne",
+      "description": "Pastinaca, mirtilli sott’aceto e fondo al ginepro",
+      "wineId": "cialla",
+      "plate": "/media/piatto-cervo.webp"
+    },
+    {
+      "id": "gubana",
+      "name": "Gubana tiepida",
+      "category": "Dolce",
+      "description": "Noci, uvetta, pinoli e crema inglese alla grappa",
+      "wineId": "ramandolo",
+      "plate": "/media/piatto-gubana.webp"
+    }
+  ],
+  "wines": [
+    {
+      "id": "brut",
+      "name": "Brut Cuvée",
+      "maker": "Dorigo",
+      "year": null,
+      "type": "Bollicine",
+      "notes": "Spumante brut metodo classico · Chardonnay e Pinot nero",
+      "picture": "/media/vino-brut.webp"
+    },
+    {
+      "id": "adelchi",
+      "name": "L’Adelchi",
+      "maker": "Venica & Venica",
+      "year": 2024,
+      "type": "Bianchi",
+      "notes": "Collio DOC Ribolla Gialla",
+      "picture": "/media/vino-adelchi.webp"
+    },
+    {
+      "id": "friulano",
+      "name": "Ronco delle Cime",
+      "maker": "Venica & Venica",
+      "year": 2024,
+      "type": "Bianchi",
+      "notes": "Collio DOC Friulano",
+      "picture": "/media/vino-friulano.webp"
+    },
+    {
+      "id": "oslavia",
+      "name": "Ribolla di Oslavia Riserva",
+      "maker": "Primosic",
+      "year": 2019,
+      "type": "Bianco macerato",
+      "notes": "Collio DOC Ribolla Gialla · Macerazione sulle bucce",
+      "picture": "/media/vino-oslavia.webp"
+    },
+    {
+      "id": "refosco",
+      "name": "Refosco dal Peduncolo Rosso",
+      "maker": "Livio Felluga",
+      "year": 2022,
+      "type": "Rossi",
+      "notes": "Friuli Colli Orientali DOC",
+      "picture": "/media/vino-refosco.webp"
+    },
+    {
+      "id": "cialla",
+      "name": "Schioppettino di Cialla",
+      "maker": "Ronchi di Cialla",
+      "year": 2019,
+      "type": "Rossi",
+      "notes": "Friuli Colli Orientali DOC, sottozona Cialla",
+      "picture": "/media/vino-cialla.webp"
+    },
+    {
+      "id": "sosso",
+      "name": "Sossò",
+      "maker": "Livio Felluga",
+      "year": 2019,
+      "type": "Rossi",
+      "notes": "Friuli Colli Orientali DOC · Merlot, Refosco e Pignolo",
+      "picture": "/media/vino-sosso.webp"
+    },
+    {
+      "id": "ramandolo",
+      "name": "Ramandolo",
+      "maker": "La Roncaia",
+      "year": 2021,
+      "type": "Vino dolce",
+      "notes": "Ramandolo DOCG · Verduzzo Friulano",
+      "picture": "/media/vino-ramandolo.webp"
+    }
+  ],
+  "menu": [
+    {
+      "group": "Antipasti",
+      "items": [
+        {
+          "name": "Rosa di Gorizia",
+          "description": "Pera all’aceto di mele, noci tostate e olio extravergine",
+          "id": "rosa-di-gorizia",
+          "photo": "/media/carta/rosa-di-gorizia.webp"
+        },
+        {
+          "name": "Baccalà mantecato",
+          "description": "Cialda di polenta bianca e cipolla in agrodolce",
+          "id": "baccala-mantecato",
+          "photo": "/media/carta/baccala-mantecato.webp"
+        },
+        {
+          "name": "Capesante alla piastra",
+          "description": "Cavolfiore arrostito e burro al mandarino",
+          "id": "capesante",
+          "photo": "/media/carta/capesante.webp"
+        },
+        {
+          "name": "Flan di zucca e Montasio",
+          "description": "Fonduta di Montasio e semi di zucca tostati",
+          "id": "flan-di-zucca",
+          "photo": "/media/carta/flan-di-zucca.webp"
+        },
+        {
+          "name": "Lingua di vitello tiepida",
+          "description": "Salsa verde, capperi fritti e cren",
+          "id": "lingua-di-vitello",
+          "photo": "/media/carta/lingua-di-vitello.webp"
+        }
+      ]
+    },
+    {
+      "group": "Primi",
+      "items": [
+        {
+          "name": "Risotto alla Ribolla Gialla",
+          "description": "Carnaroli, porro arrostito e burro di malga",
+          "id": "risotto",
+          "photo": "/media/carta/risotto.webp"
+        },
+        {
+          "name": "Cjarsons alle erbe",
+          "description": "Bietole, menta, uvetta e ricotta affumicata",
+          "id": "cjarsons",
+          "photo": "/media/carta/cjarsons.webp"
+        },
+        {
+          "name": "Spaghettoni alle canocchie",
+          "description": "Fondo di canocchie e olio al prezzemolo",
+          "id": "spaghettoni",
+          "photo": "/media/carta/spaghettoni.webp"
+        },
+        {
+          "name": "Minestra di orzo e borlotti",
+          "description": "Verdure arrostite e olio al rosmarino",
+          "id": "orzo-e-borlotti",
+          "photo": "/media/carta/orzo-e-borlotti.webp"
+        },
+        {
+          "name": "Tagliatelle al ragù bianco d’anatra",
+          "description": "Sfoglia all’uovo, anatra battuta al coltello e maggiorana",
+          "id": "tagliatelle-anatra",
+          "photo": "/media/carta/tagliatelle-anatra.webp"
+        }
+      ]
+    },
+    {
+      "group": "Secondi",
+      "items": [
+        {
+          "name": "Trota alla brace",
+          "description": "Acetosella e brodo limpido di mela",
+          "id": "trota",
+          "photo": "/media/carta/trota.webp"
+        },
+        {
+          "name": "Rombo e carciofo",
+          "description": "Burro nocciola, carciofo alla piastra e fumetto al vino bianco",
+          "id": "rombo-carciofo",
+          "photo": "/media/carta/rombo-carciofo.webp"
+        },
+        {
+          "name": "Pancia di maiale e brovada",
+          "description": "Brovada DOP stufata e fondo alla senape in grani",
+          "id": "pancia-brovada",
+          "photo": "/media/carta/pancia-brovada.webp"
+        },
+        {
+          "name": "Sella di cervo al ginepro",
+          "description": "Pastinaca, mirtilli sott’aceto e fondo al ginepro",
+          "id": "cervo",
+          "photo": "/media/carta/cervo.webp"
+        },
+        {
+          "name": "Sedano rapa in crosta di sale",
+          "description": "Cardoncelli e fondo di cipolle arrosto",
+          "id": "sedano-rapa",
+          "photo": "/media/carta/sedano-rapa.webp"
+        }
+      ]
+    },
+    {
+      "group": "Dolci",
+      "items": [
+        {
+          "name": "Gubana tiepida",
+          "description": "Noci, uvetta, pinoli e crema inglese alla grappa",
+          "id": "gubana",
+          "photo": "/media/carta/gubana.webp"
+        },
+        {
+          "name": "Pera al Refosco",
+          "description": "Gelato al fior di latte e mandorle tostate",
+          "id": "pera-refosco",
+          "photo": "/media/carta/pera-refosco.webp"
+        },
+        {
+          "name": "Tiramisù della casa",
+          "description": "Savoiardo al caffè, mascarpone e cacao amaro",
+          "id": "tiramisu",
+          "photo": "/media/carta/tiramisu.webp"
+        },
+        {
+          "name": "Fondente e grano saraceno",
+          "description": "Fondente al 70%, croccante di saraceno e panna acida",
+          "id": "fondente-saraceno",
+          "photo": "/media/carta/fondente-saraceno.webp"
+        },
+        {
+          "name": "Mandarino e alloro",
+          "description": "Sorbetto di mandarino e granita all’alloro",
+          "id": "mandarino-alloro",
+          "photo": "/media/carta/mandarino-alloro.webp"
+        }
+      ]
+    }
+  ],
+  "texts": [
+    [
+      "Nel 1912 Ada ed Emilia, due sorelle del Collio, fecero costruire una villa accanto ai vigneti di famiglia. La domenica dopo la vendemmia aprivano il portale di noce a chi aveva lavorato tra i filari. Al pranzo pensavano loro. A ciascuno chiedevano solo di portare una sedia.",
+      "Nel 2018 Matteo, pronipote di Ada, ha aperto Memento Elite in quelle stanze. Per la prima cena ha invitato i vicini e ha apparecchiato nella sala che guarda il platano. L’ultimo ospite è arrivato con una sedia sotto il braccio."
+    ],
+    [
+      "Mia nonna mi faceva fischiare mentre sgusciavo le noci per la gubana. Dalla stanza accanto le bastava sentirmi per sapere che i gherigli finivano nel ripieno. Appena smettevo, mi chiamava per nome.",
+      "A diciannove anni sono partito per Trieste. In una trattoria di pesce ho cominciato al lavello e ho imparato il mestiere alla brace. Prima del servizio il cuoco mi porgeva un cucchiaio e aspettava che fossi io a parlare. Oggi, quando rientro dall’orto, appoggio le forbici sul banco e prendo due cucchiai. Il primo lo porgo a chi ha preparato il brodo."
+    ],
+    [
+      "Quando proviamo una nuova ricetta, apparecchiamo un posto vicino alla finestra. Uno di noi si siede, un altro gli serve il piatto. Da quella sedia abbiamo capito dove versare il brodo limpido di mela. Scende accanto alla trota, così la pelle dorata sulla brace si spezza ancora sotto la forchetta.",
+      "Con il risotto alla Ribolla Gialla serviamo un calice di Friulano e lo lasciamo in tavola per la trota. Il primo sorso arriva dopo il burro di malga. Il secondo, dopo una foglia di acetosella, sembra quasi un altro vino."
+    ]
+  ]
+}

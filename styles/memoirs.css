@@ -1,0 +1,28 @@
+.chef-chapter{position:relative;width:calc(100% - var(--edge) * 2);margin:clamp(92px,13svh,200px) auto 0;scroll-margin-top:calc(var(--bar) + 1.45svh)}
+.brigade-title{text-align:center;margin:0 auto clamp(23px,3.8svh,64px)}
+.brigade-title h2{display:inline-block;font-size:clamp(3.35rem,min(7.7vw,10svh),8rem);letter-spacing:-.054em;line-height:1.13}
+.brigade-title .sprig{display:inline-block;width:clamp(46px,6.65vw,135px);vertical-align:middle;transform:translateY(-.1em);margin-inline:2vw}
+.brigade-title .sprig:first-child{scale:-1 1}
+.chef-stage{position:relative;isolation:isolate;scale:calc(1 - var(--rise,0)*.05);translate:0 calc(32px * var(--rise,0));box-shadow:0 12px 25px -12px #511f0e70,0 40px 65px -36px #70381358}
+.kitchen{position:relative;isolation:isolate;overflow:clip;aspect-ratio:1942/809;background:#412617}
+.kitchen .brigade-photo{position:absolute;width:100%;height:auto;max-width:none;transform-origin:50% 15%;scale:1;translate:0 0;filter:saturate(.91)}
+.counter{position:absolute;inset:72.4% 0 0;overflow:hidden;touch-action:pan-y pinch-zoom;user-select:none;cursor:grab;mask-image:linear-gradient(90deg,transparent,#000 5% 95%,transparent)}
+.counter:active{cursor:grabbing}
+.counter:focus-visible{outline-offset:-4px;outline-color:var(--cream)}
+.counter figure{position:absolute;left:0;top:10%;width:20.7%;height:80%;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.mounted{position:relative;width:86%;height:100%;box-shadow:0 4px 12px #17090099}
+.mounted .print-outline{filter:brightness(1.47) saturate(.86)}
+.kitchen .mounted img{height:100%;width:100%;object-fit:cover;scale:1;translate:0 0}
+.brigade-note{text-align:center;margin:clamp(28px,4.5svh,68px) auto 0;padding-inline:4vw}
+.brigade-note p{font:italic 400 clamp(1.34rem,2.1vw,2.15rem)/1.39 var(--serif);max-width:48ch;margin:auto;text-wrap:balance;letter-spacing:-.015em}
+@media(max-width:845px){
+ .brigade-title h2{font-size:clamp(2.27rem,12.85vw,4.2rem);white-space:nowrap}
+ .brigade-title .sprig{width:clamp(29px,11vw,61px)}
+ .kitchen{aspect-ratio:100/60}
+ .kitchen:before{content:"";position:absolute;inset:49% 0 0;background:url('/media/dettagli/brigata.webp') center bottom/275% auto no-repeat;z-index:-1}
+ .counter{top:50.5%}
+ .counter figure{width:45.7%}
+ .mounted{width:88%}
+ .brigade-note p{font-size:clamp(1.22rem,4.87vw,1.64rem);max-width:34ch}
+}
+@media(prefers-reduced-motion:reduce){.chef-stage{translate:none;scale:none}}

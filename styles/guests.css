@@ -1,0 +1,47 @@
+.guest-reel{margin:clamp(115px,20svh,240px) auto 0;width:min(calc(100% - var(--gutter)*2),153svh,1430px);scroll-margin-top:calc(var(--bar) + max(30px,7svh))}
+.guest-stage{position:relative}
+.guest-leaf{display:grid;grid-template-columns:1.04fr .96fr;grid-template-rows:auto auto;column-gap:6%;align-items:center;text-align:center;touch-action:pan-y pinch-zoom;user-select:none;cursor:grab}
+.guest-leaf:active{cursor:grabbing}
+.guest-heading{grid-area:1/2;align-self:end}
+.guest-heading h2{font-size:clamp(3.1rem,min(6vw,9.3svh),7rem);line-height:1.16;letter-spacing:-.05em}
+.guest-print{grid-area:1/1/3/2;position:relative;width:100%;aspect-ratio:474/354;isolation:isolate;box-shadow:0 12px 30px -12px #512e1369;transform:perspective(1200px) rotateY(calc(var(--rise,0)*14deg)) translateY(calc(var(--rise,0)*14%));opacity:var(--draw,1)}
+.guest-window,.guest-window img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.guest-window{overflow:hidden}
+/* Keep one opaque picture beneath the new print until the reveal ends. */
+.guest-print .guest-window img{scale:1;translate:0 0;opacity:0}
+.guest-window img[data-previous=true]{opacity:1;z-index:1}
+.guest-window img[aria-hidden=false]{opacity:1;z-index:2;animation:open-print .84s var(--ease) both}
+@keyframes open-print{from{opacity:0;transform:scale(1.032)}to{opacity:1;transform:scale(1)}}
+.guest-window:after{content:"";z-index:3;position:absolute;inset:5px;border:1px solid #fff4d36b}
+.review-copy{display:grid;grid-area:2/2;align-self:start;margin-top:clamp(24px,2.1vw,48px);position:relative;opacity:var(--draw,1);translate:0 calc(var(--rise,0)*30px)}
+.review-copy:before{content:"";position:absolute;inset:auto 36% calc(100% + clamp(9px,1vw,21px));height:5px;background:var(--ink-rule) center/100% 100% no-repeat}
+.review-copy blockquote{grid-area:1/1;width:100%;align-self:center}
+.review-copy blockquote[aria-hidden=true]{visibility:hidden;animation:none}
+.review-copy p{font:italic 400 clamp(1.47rem,min(2.42vw,4svh),2.95rem)/1.26 var(--serif);letter-spacing:-.024em;text-wrap:balance}
+.review-copy cite{display:inline-block;margin-top:clamp(18px,2vw,34px);font:370 clamp(.91rem,1.05vw,1.05rem)/1.32 var(--sans);letter-spacing:.02em;color:var(--gold)}
+.guest-index{position:relative;width:min(95%,1008px);margin:clamp(32px,5svh,69px) auto 0;display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:clamp(12px,1.35vw,22px);align-items:center}
+.guest-cycle{color:#662d0e;margin-top:-9px}
+.guest-cycle svg{width:15px;height:15px}
+.guest-strip{position:relative;width:100%;display:grid;grid-template-columns:repeat(9,minmax(52px,1fr));gap:clamp(8px,1.2vw,23px);align-items:center;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding-inline:5px}
+.guest-strip button{display:grid;align-content:center;position:relative;min-width:0;min-height:44px;padding:8px 0 17px;scroll-snap-align:center}
+.guest-strip img{display:block;width:100%;aspect-ratio:1.23;height:auto;object-fit:cover;opacity:.72;filter:sepia(.46) saturate(.65);transition:opacity .41s,filter .48s,scale .39s var(--ease);outline:1px solid #92612895;outline-offset:2px}
+.guest-strip button[aria-pressed=true] img,.guest-strip button:is(:hover,:focus-visible) img{filter:none;opacity:1;scale:1.035;outline-color:#975023}
+.guest-strip button:after{content:"";position:absolute;bottom:2px;left:1%;width:98%;height:6px;scale:0 1;transition:scale .35s var(--ease);background:var(--ink-rule) center/100% 100% no-repeat}
+.guest-strip button[aria-pressed=true]:after{scale:1 1}
+.guest-strip button:focus-visible{outline-offset:-1px}
+@media(max-width:820px),(max-aspect-ratio:85/100){
+ .guest-reel{width:min(calc(100% - var(--edge)*2),585px);margin-top:clamp(106px,14svh,178px);scroll-margin-top:calc(var(--bar) + 2.5svh)}
+ .guest-leaf{display:flex;flex-direction:column}
+ .guest-heading{align-self:center;margin-bottom:clamp(20px,3svh,36px)}
+ .guest-heading h2{font-size:clamp(2.96rem,12.4vw,5.25rem)}
+ .guest-print{width:min(97%,54svh)}
+ .review-copy{margin:clamp(24px,4.1svh,52px) auto 0;width:96%}
+ .review-copy:before{display:none}
+ .review-copy p{font-size:clamp(1.32rem,5.55vw,2.2rem);line-height:1.26}
+ .review-copy cite{font-size:.875rem;margin-top:1.68svh}
+ .guest-index{margin-top:clamp(18px,2.6svh,36px);width:100%;gap:9px}
+ .guest-strip{grid-template-columns:repeat(9,minmax(51px,1fr));gap:12px}
+ .guest-strip img{aspect-ratio:1}
+}
+
+@media(prefers-reduced-motion:reduce){.guest-window img[aria-hidden=false]{animation:none}}

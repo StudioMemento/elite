@@ -1,6 +1,8 @@
-import { useCallback, useRef, useState, type PointerEvent } from "react";
+import { useCallback, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "@/components/ui/Chisels";
 
+import { snap } from "@/lib/gestures";
+import { useSwipe } from "@/lib/useSwipe";
 import {AlbumRim,bindRim} from "@/components/ui/AlbumRim";
 import { Flourish } from "@/components/ui/Ink";
 import { Reveal } from "@/components/ui/Reveal";
@@ -17,8 +19,9 @@ export function House({lang}:{lang:Language}){
 
   const root=useRef<HTMLElement>(null);
   const [active,setActive]=useState(0);
+  const gallery=useRef<HTMLDivElement>(null);
 
-  const state=useRef({at:0,turn:0,down:false,x:0,y:0,id:-1,axis:"",prev:0,velocity:0,lastX:0,lastTime:0,pitch:1,half:0,center:0,repaint:()=>{}});
+  const state=useRef({at:0,turn:0,down:false,prev:0,velocity:0,pitch:1,half:0,center:0,repaint:()=>{}});
 
   const setup=useCallback((el:HTMLElement,still:boolean)=>{
     const get=(s:string)=>el.querySelector<HTMLElement>("."+s)!;
@@ -175,45 +178,30 @@ export function House({lang}:{lang:Language}){
     if(Math.sign(s.velocity)!==dir)s.velocity=0;
     s.repaint();
   }
-  function down(e:PointerEvent<HTMLDivElement>){
-    if(!e.isPrimary||e.button!==0)return;
-    const s=state.current;
-    Object.assign(s,{id:e.pointerId,x:e.clientX,y:e.clientY,prev:s.at,down:true,axis:"",lastX:e.clientX,lastTime:e.timeStamp,velocity:0});
-    e.currentTarget.setPointerCapture(e.pointerId);
-  }
-  function drag(e:PointerEvent<HTMLDivElement>){
-    const s=state.current;if(!s.down||e.pointerId!==s.id)return;
-    const dx=e.clientX-s.x,dy=e.clientY-s.y;
-    if(!s.axis&&Math.hypot(dx,dy)>6)s.axis=Math.abs(dx)>Math.abs(dy)?"x":"y";
-    if(s.axis!=="x")return;
-    const dt=e.timeStamp-s.lastTime;
-    if(dt>=5){
-      const speed=(s.lastX-e.clientX)/dt/s.pitch;
-      s.velocity=mix(s.velocity,Math.max(-.008,Math.min(.008,speed)),.56);
-      s.lastTime=e.timeStamp;s.lastX=e.clientX;
+  useSwipe(gallery,{
+    step,
+    start(){
+      const s=state.current;
+      s.prev=s.at;s.velocity=0;s.down=true;
+    },
+    drag(dx){
+      const s=state.current;if(!s.down)return;
+      s.at=s.prev+dx/s.pitch;s.repaint();
+    },
+    end(dx,speed,cancelled){
+      const s=state.current;if(!s.down)return;
+      s.down=false;
+      if(!cancelled)s.turn=snap(s.prev,dx,speed,s.pitch,s.turn);
+      const left=s.turn-s.at;
+      const v=cancelled?0:speed/s.pitch;
+      s.velocity=left*v>0?Math.sign(left)*Math.min(.012*Math.abs(left),Math.abs(v)):0;
+      s.repaint();
+    },
+    tap(x){
+      const s=state.current;
+      if(Math.abs(x-s.center)>s.half)step(x>s.center?1:-1);
     }
-    s.at=s.prev-dx/s.pitch;s.repaint();
-  }
-  function up(e:PointerEvent<HTMLDivElement>){
-    const s=state.current;if(!s.down||e.pointerId!==s.id)return;
-    s.down=false;
-    const dx=e.clientX-s.x;
-    if(e.type==="pointercancel"){
-      s.velocity=0;s.turn=Math.round(s.at);
-    }else if(s.axis==="x"){
-      s.at=s.prev-dx/s.pitch;
-      if(e.timeStamp-s.lastTime>94)s.velocity=0;
-      const projected=s.at+s.velocity*84;
-      const target=Math.round(projected);
-      const short=Math.abs(dx)>Math.min(s.pitch*.16,46)&&Math.abs(s.at-s.prev)<.50;
-      s.turn=short&&target===Math.round(s.prev)?Math.round(s.prev)-Math.sign(dx):target;
-      const vMax=.012*Math.abs(s.turn-s.at);
-      s.velocity=Math.sign(s.turn-s.at)*Math.min(vMax,Math.max(0,s.velocity*Math.sign(s.turn-s.at)));
-    }else if(!s.axis&&Math.abs(e.clientX-s.center)>s.half){
-      step(e.clientX>s.center?1:-1);return;
-    }
-    s.repaint();
-  }
+  });
   return <section ref={root} className="prologue" data-chapter="villa" aria-labelledby="origin">
     <div className="prologue-stage" data-stage="opening" data-lustre="">
       <div className="panorama" data-lustre="" aria-hidden="true">
@@ -229,7 +217,7 @@ export function House({lang}:{lang:Language}){
     </div>
     <div id="galleria" className="villa-album" tabIndex={-1}>
       <Portal/>
-      <div className="gallery" onPointerDown={down} onPointerMove={drag} onPointerUp={up} onPointerCancel={up} onLostPointerCapture={up} role="region" aria-label={t("Galleria della villa","Villa gallery")}>
+      <div className="gallery" ref={gallery} role="region" aria-label={t("Galleria della villa","Villa gallery")}>
         {order.map((idx,i)=>{
           const item=dataSet.villa[idx];
           return <div className="villa-slide" key={idx} aria-hidden={i!==active}><picture>

@@ -44,13 +44,18 @@ export function crystal(surface:HTMLCanvasElement) {
     slot.src=img.currentSrc;
   };
   return {
-    draw(f:Pour,art:HTMLImageElement,bottle:HTMLImageElement){
-      if(gl.isContextLost())return;
-      bind(art,0);bind(bottle,1);
+    // Reading layout after changing --lift forced a style flush on every
+    // animation frame. Geometry only changes at resize and texture setup.
+    calibrate(art:HTMLImageElement){
+      if(gl.isContextLost()||!art.offsetWidth||!art.offsetHeight)return;
       const rw=surface.offsetWidth/art.offsetWidth,rh=surface.offsetHeight/art.offsetHeight;
       gl.viewport(0,0,surface.width,surface.height);
       gl.uniform2f(size,surface.width,surface.height);
       gl.uniform4f(view,rw/WIDTH,rh/HEIGHT,(1-rw)/2,(surface.offsetTop-art.offsetTop)/art.offsetHeight);
+    },
+    draw(f:Pour,art:HTMLImageElement,bottle:HTMLImageElement){
+      if(gl.isContextLost())return;
+      bind(art,0);bind(bottle,1);
       const v=parameters(f);
       gl.uniform1i(kind,v.kind);
       controls.forEach((name,i)=>gl.uniform4fv(points[i],v[name]));

@@ -5,7 +5,7 @@ import type {Nature} from "@/lib/nature";
 import {workshop} from "@/lib/workshop";
 import {followScroll} from "@/lib/timeline";
 import {clamp,ease} from "@/lib/math";
-import {pagePosition} from "@/lib/continuity";
+import { pagePosition, pageHeight, watchViewport } from "@/lib/continuity";
 
 type Study=Exclude<Print,"portal">|Nature;
 const frames=new Set<Study>(["dinner","cellar","oval","print","film"]);
@@ -53,6 +53,8 @@ export function PaperArt({kind,className=""}:{kind:Study;className?:string}){
     }
     function tick(now:number){
       raf=0;if(!inside||reduced||document.hidden)return;
+      // Stop repainting the birds while only the bottom of the hills is visible.
+      if(kind==="dawn"&&y>view*.69)return;
       if(now-last>31){draw(now);last=now}
       if(flight||intro&&now-began<1860)raf=requestAnimationFrame(tick);
     }
@@ -62,16 +64,17 @@ export function PaperArt({kind,className=""}:{kind:Study;className?:string}){
     const measure=()=>{
       if(!inside)return;
       const box=pagePosition(anchor);
-      if(previous&&w===canvas.offsetWidth&&h===canvas.offsetHeight&&top===box.top&&height===box.height&&view===window.innerHeight)return;
+      if(previous&&w===canvas.offsetWidth&&h===canvas.offsetHeight&&top===box.top&&height===box.height&&view===pageHeight())return;
       w=canvas.offsetWidth;h=canvas.offsetHeight;
-      top=box.top;height=box.height;view=window.innerHeight;y=window.scrollY;
+      top=box.top;height=box.height;view=pageHeight();y=window.scrollY;
       previous="";draw();
     };
     const ro=new ResizeObserver(measure);
+    let unwatch=()=>{};
     const sleep=()=>{
       cancelAnimationFrame(raf);raf=0;detach?.();detach=undefined;
       ro.disconnect();art.stop();press?.release();previous="";
-      window.removeEventListener("resize",measure);
+      unwatch();
       document.removeEventListener("visibilitychange",wake);
     };
     const vis=new IntersectionObserver(([entry])=>{
@@ -79,8 +82,8 @@ export function PaperArt({kind,className=""}:{kind:Study;className?:string}){
       if(!inside){sleep();return}
       measure();ro.observe(canvas);ro.observe(document.body);
       document.addEventListener("visibilitychange",wake);
-      window.addEventListener("resize",measure);
-      detach=followScroll(pos=>{y=pos;if(!flight)draw()});
+      unwatch=watchViewport(measure);
+      detach=followScroll(pos=>{y=pos;if(!flight)draw();else if(kind==="dawn"&&y<=view*.69)wake()});
       wake();
     },{rootMargin:"14% 0px"});
     vis.observe(canvas);

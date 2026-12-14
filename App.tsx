@@ -3,7 +3,8 @@ import {studio} from "@/data/studio";
 import {Evening} from "@/components/Evening";
 import {Rosette} from "@/components/ui/Atelier";
 import { PrintOutline } from "@/components/ui/Ink";
-import { useEffect, useLayoutEffect, useState, type MouseEvent } from "react";
+import { usePageSwipe } from "@/lib/useSwipe";
+import { useEffect, useLayoutEffect, useState, useRef, type MouseEvent } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useLenis } from "lenis/react";
 import { Directory, telephone } from "@/components/Directory";
@@ -29,13 +30,15 @@ function getLanguage():Language {
 }
 function PrivateEvents({lang}:{lang:Language}){
   const [active,setActive]=useState(2);
+  const album=useRef<HTMLDivElement>(null);
   const reduce=useReducedMotion();
+  usePageSwipe(album,dir=>setActive(i=>(i+dir+EVENTS_IT.length)%EVENTS_IT.length),(_,node)=>node,!!reduce);
   const t=(it:string,en:string)=>local(lang,it,en);
   return <section id="eventi" tabIndex={-1} data-chapter="events" className="private-events">
-    <div className="event-picture" data-form="print" data-lustre="">
+    <div ref={album} className="event-picture" data-form="print" data-lustre="">
       <PrintOutline shape="oval"/>
       <div className="event-album">
-        {dataSet.events.slice(0,2).map((v,i)=><motion.img key={v.id} width="1450" height="622" src={v.photo} alt={t(v.alt,eventEnglish[i])} loading="lazy" decoding="async"
+        {dataSet.events.slice(0,2).map((v,i)=><motion.img draggable={false} key={v.id} width="1450" height="622" src={v.photo} alt={t(v.alt,eventEnglish[i])} loading="lazy" decoding="async"
           aria-hidden={i!==active} initial={false} animate={{opacity:i===active?1:0}}
           transition={{duration:reduce?0:.52,ease:[.22,.72,.24,1]}}/>)}
         <Evening lang={lang} active={active===2}/>

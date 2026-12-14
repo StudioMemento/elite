@@ -1,6 +1,6 @@
-# Memento Elite Restaurant · V18
+# Memento Elite Restaurant · V19
 
-Edizione del 13 dicembre 2026. La galleria della villa si apre in `/#galleria`. Il percorso prosegue tra i piatti della casa e le etichette di `/#cantina`. Il brindisi si vede in `/#eventi`, il libro della villa in `/#ospiti` e i contatti di Studio Memento in `/#contatti`.
+Edizione del 14 dicembre 2026. La galleria della villa si apre in `/#galleria`. Il percorso prosegue tra i piatti della casa e le etichette di `/#cantina`. Il brindisi si vede in `/#eventi`, il libro della villa in `/#ospiti` e i contatti di Studio Memento in `/#contatti`.
 
 ## Avvio e pubblicazione
 
@@ -31,6 +31,17 @@ Su Vercel seleziona il progetto estratto, il preset Vite, il comando `npm run bu
 ## Come funziona il racconto
 
 Una sedia portata da casa lega la vendemmia di Ada ed Emilia alla prima cena di Matteo. La sua curva ritorna nei filari, intorno alla ceramica e nella volta della cantina. Il colore di partenza del foglio è il vaniglia `#F6EAD3`. Testi e linee usano inchiostro noce `#462B1D` e rame `#84522D`. Il verde appartiene alla ceramica, ai filari e alle fotografie della sala.
+
+### Gesti e scorrimento
+
+Il telefono gestisce lo scorrimento verticale, l’inerzia e lo zoom a due dita. Sul portatile il movimento orizzontale a due dita seleziona un elemento per gesto. La pagina mantiene la risposta nativa del trackpad e usa Lenis per gli scatti della rotella. Su dispositivi ibridi con schermo tattile resta attivo lo scorrimento nativo.
+
+- Nella galleria e sul bancone trascina la fila di foto. Puoi invertire il gesto anche mentre la foto si sta assestando.
+- Nella carta scorri sui nomi per cambiare categoria e sul piatto per passare alla portata successiva o precedente. Il gesto laterale mantiene la posizione verticale della pagina.
+- In cantina scorri sul calice per cambiare un vino alla volta. Un trascinamento lungo sulla fila delle bottiglie copre più etichette.
+- Negli eventi scorri sull’ovale per cambiare scena. Negli ospiti scorri sulla foto o sulla citazione. Quando le miniature superano lo spazio disponibile, la fascia scorre liberamente e il timer resta in pausa durante il movimento.
+
+La direzione, la soglia e il rilascio sono gestiti da `lib/gestures.ts`. I collegamenti con le viste si trovano in `lib/useSwipe.ts`. Esegui `node tools/check-gestures.mjs` per simulare movimenti, inversioni, inerzia e annullamenti. Per la verifica su dispositivi fisici prova anche il cambio di orientamento, lo zoom a due dita e un trascinamento diagonale iniziato su un pulsante.
 
 ### Dalla villa alla cucina
 
@@ -146,8 +157,8 @@ In `lib/social.ts` ogni simbolo ha un profilo, un’incisione a tratteggio e un 
 
 ### Scorrimento e immagini
 
-- In `styles/globals.css` quattro livelli di sfocatura da 1,25 a 10 px attenuano gradualmente i bordi superiore e inferiore. Ogni livello sfuma a zero. Il colore dello sfondo rimane inalterato. Il contrasto sui passaggi scuri si regola sui singoli elementi della testata.
-- `lib/timeline.ts` condivide un’unica lettura della posizione tra gli elementi di scena. Un secondo evento alla stessa altezza viene ignorato. I tratti della degustazione possono anticipare la preparazione del colore quando il browser è libero.
+- In `styles/globals.css` la sfocatura graduale sui bordi superiore e inferiore usa quattro livelli su desktop e due su schermi piccoli o con puntatore poco preciso. Ogni livello sfuma a zero. Il colore dello sfondo rimane inalterato. Il contrasto sui passaggi scuri si regola sui singoli elementi della testata.
+- `lib/timeline.ts` condivide un’unica lettura della posizione tra gli elementi di scena. Un secondo evento alla stessa altezza viene ignorato. Su touch la posizione delle scene si basa sull’altezza stabile della copertina in `svh`, così la comparsa delle barre del browser lascia fermo il riferimento delle animazioni. I tratti della degustazione possono anticipare la preparazione del colore quando il browser è libero.
 - Nei browser compatibili `lib/nature.worker.ts` calcola foglie, ali, calici e miniature in parallelo. Ogni superficie tiene solo l’ultima richiesta in attesa. Quando il browser non supporta questa modalità, il disegno conserva la stessa geometria e viene eseguito nella pagina.
 - Tutte le immagini raster in `public` sono WebP. La galleria seleziona il formato in base alle proporzioni dello schermo e mantiene la scelta anche durante il cambio foto. In `public/media/dettagli` si trovano le miniature e le varianti più piccole.
 - Usa `node tools/check-content.mjs` per verificare il contenitore WebP, le immagini collegate, gli abbinamenti e le traduzioni. Il solo filmato della demo è il brindisi di Eventi privati.

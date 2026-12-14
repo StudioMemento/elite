@@ -105,3 +105,11 @@ button svg,a svg{flex-shrink:0;pointer-events:none}
 }
 .signature{display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:visible;max-width:none;width:var(--signature-size,100%)}
 .flourish{color:#8f6230;display:block;width:clamp(125px,14vw,270px);margin:clamp(8px,2.1svh,32px) auto 0}
+
+/* Preserve a gradually defocused, untinted rim with fewer backdrop passes
+   on high-density phones. Never block the browser's native vertical fling. */
+@media (pointer:coarse),(max-width:740px){
+ .edge-filter i:nth-child(1){--blur:1.75px}
+ .edge-filter i:nth-child(2){height:74%;--blur:6.4px}
+ .edge-filter i:nth-child(n+3){display:none}
+}

@@ -1,7 +1,7 @@
 import {followScroll} from "@/lib/timeline";
 import { useLayoutEffect, useRef } from "react";
 import { motion, useReducedMotion, useTransform, useMotionValue, type MotionValue } from "framer-motion";
-import { pagePosition } from "@/lib/continuity";
+import { pagePosition, pageHeight, watchViewport } from "@/lib/continuity";
 import { clamp } from "@/lib/scene";
 import { dataSet, dishName, dishDescription, local, type Course, type Language } from "@/lib/locale";
 import { ScrollText } from "@/components/ui/text-scroll-animation";
@@ -53,30 +53,32 @@ export function MenuJourney({lang}:{lang:Language}){
     const road=ref.current!;
     const sweep=tasting(road);
     let top=0,h=1,length=1;
-    let lastY=NaN;
+    let lastY=NaN,previous=-1;
     const draw=(y=window.scrollY)=>{
       if(y===lastY)return;
       const progress=clamp((y+h*.794-top)/length);
       if(!Number.isNaN(lastY)&&progress===0&&y<top-h*1.8&&lastY<top-h*1.8)return;
       lastY=y;
+      if(progress===1&&previous===1)return;
+      previous=progress;
       sweep.paint(progress,still,y+h*1.8>=top);
       if(scrollYProgress.get()!==progress)scrollYProgress.set(progress);
     };
     const size=()=>{
       const bounds=pagePosition(road);
-      top=bounds.top;h=window.innerHeight;
+      top=bounds.top;h=pageHeight();
       length=Math.max(1,bounds.height);
       sweep.measure();
-      lastY=NaN;draw();
+      previous=-1;lastY=NaN;draw();
     };
     const observer=new ResizeObserver(size);
     observer.observe(road);observer.observe(document.body);size();
     const detach=followScroll(draw);
-    window.addEventListener("resize",size);
+    const unwatch=watchViewport(size);
     return ()=>{
       observer.disconnect();sweep.dispose();
       detach();
-      window.removeEventListener("resize",size);
+      unwatch();
     };
   },[scrollYProgress,still]);
   return <section tabIndex={-1} id="menu" className="menu-journey" data-chapter="tasting" aria-labelledby="menu-title">

@@ -3,7 +3,7 @@
 .book{position:relative;width:min(100%,152svh,1480px);min-width:min(100%,790px);padding:clamp(5px,.45vw,8px);
  background:linear-gradient(99deg,#764523,#ca9453 23%,#774023 32%,#593118 49%,#985725 53%,#d19e59 79%,#5f3019);
  box-shadow:0 2px 0 #301c0e,0 6px 12px -4px #391c09a6,0 2vw 4vw -1vw #532d1360;
- touch-action:pan-y pinch-zoom;overflow-anchor:none}
+ touch-action:pan-y pinch-zoom;user-select:none;overflow-anchor:none}
 
 .spine{position:relative;perspective:2200px;box-shadow:0 1px 0 #b59670,0 2px 0 #eadabe,0 3px 0 #ab8966,0 4px 0 #f3e7d2,0 4px 4px #34210f99}
 .folio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-height:clamp(466px,74svh,880px);container-type:inline-size;background:#fbf1dc;color:#38251b;position:relative;isolation:isolate}

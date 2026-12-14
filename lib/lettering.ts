@@ -1,4 +1,4 @@
-import {pagePosition} from "./continuity";
+import {pagePosition, pageHeight} from "./continuity";
 import {emblem} from "./social";
 import {border} from "./borders";
 import {curve,ellipse,nib,hair,PI,prepare,foil,dot} from "./engraving";
@@ -93,7 +93,7 @@ export function lettering(still:boolean){
       node.style.setProperty("--letter-pos",x+"px");
     }
     if(still)return;
-    view=innerHeight;
+    view=pageHeight();
     release();
     active=Array.from(document.querySelectorAll<HTMLElement>(titles)).filter(el=>!el.closest(".turning")).map(el=>{
       const box=pagePosition(el);

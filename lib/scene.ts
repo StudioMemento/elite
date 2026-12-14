@@ -1,5 +1,5 @@
 import { useLayoutEffect, type RefObject } from "react";
-import { pagePosition } from "./continuity";
+import { pagePosition, pageHeight, watchViewport } from "./continuity";
 import { useReducedMotion } from "framer-motion";
 
 import {followScroll} from "./timeline";
@@ -31,18 +31,19 @@ export function useScene<T extends HTMLElement>(
     };
     const measure=()=>{
       const box=pagePosition(stage);
-      h=box.height;w=box.width;
-      const view=window.innerHeight;
+      const view=pageHeight();
       const opening=stage.dataset.stage==="opening";
-      start=opening?box.top:box.top-view;
-      range=Math.max(1,opening?2*h:h+view);
+      const nextStart=opening?box.top:box.top-view;
+      const nextRange=Math.max(1,opening?2*box.height:box.height+view);
+      if(previous>=0&&w===box.width&&h===box.height&&nextStart===start&&nextRange===range)return;
+      h=box.height;w=box.width;start=nextStart;range=nextRange;
       previous=-1;draw();
     };
     const ro=new ResizeObserver(measure);
     ro.observe(section);ro.observe(stage);ro.observe(document.body);
     measure();
     const detach=followScroll(update);
-    window.addEventListener("resize",measure);
-    return ()=>{ro.disconnect();detach();window.removeEventListener("resize",measure);scene.dispose?.()};
+    const unwatch=watchViewport(measure);
+    return ()=>{ro.disconnect();detach();unwatch();scene.dispose?.()};
   },[ref,setup,reduced]);
 }

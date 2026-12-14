@@ -19,7 +19,7 @@
 [data-form=print] img{scale:calc(1.043 + var(--rise,0) * .135);translate:0 calc(-1.9% * var(--drift,0))}
 .dining-photo,.event-picture{
   --side:1;
-  translate:calc(var(--side) * var(--rise,0) * 7vw) calc(var(--rise,0) * 10svh - var(--leave,0) * 3svh);
+  translate:calc(var(--side) * var(--rise,0) * 7vw + var(--pull,0px)) calc(var(--rise,0) * 10svh - var(--leave,0) * 3svh);
   transform:perspective(1550px) rotateY(calc(var(--side) * var(--rise,0) * -19deg)) rotateZ(calc(var(--side) * var(--rise,0) * 4deg));
   scale:calc(1 - var(--rise,0) * .22);
   transform-origin:50% 80%
@@ -35,8 +35,17 @@
 .studio-link:nth-child(3){--hand:-1}
 .studio-link a span{opacity:calc(1 - var(--rise,0))}
 @media(max-width:820px),(max-aspect-ratio:85/100){
- .dining-photo,.event-picture{translate:calc(var(--side) * var(--rise,0) * 4vw) calc(8svh * var(--rise,0))}
+ .dining-photo,.event-picture{translate:calc(var(--side) * var(--rise,0) * 4vw + var(--pull,0px)) calc(8svh * var(--rise,0))}
 }
 @media(prefers-reduced-motion:reduce){
   .phrasing>*,.cellar-copy>*,[data-form=print] img,.dining-photo,.event-picture,.studio-link{transform:none;rotate:none;translate:none;scale:none}
+}
+
+/* The frame follows the hand while the page still scrolls on its own axis. */
+.plate-stage,.dish-index,.guest-print{translate:var(--pull,0px) 0}
+.plate-stage,.dish-index,.guest-print,.event-picture[data-return]{transition:translate .29s var(--ease)}
+:is(.plate-stage,.dish-index,.guest-print,.event-picture)[data-drag]{transition:none;will-change:translate}
+.event-picture[data-drag]{cursor:grabbing}
+@media(prefers-reduced-motion:reduce){
+ .plate-stage,.dish-index,.guest-print,.event-picture{transition:none}
 }

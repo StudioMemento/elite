@@ -1,6 +1,6 @@
 /* The engraving shares the paper and the foot of the glass. */
 .cellar{width:100%;max-width:none;scroll-margin-top:calc(var(--bar)*.73);margin-top:clamp(72px,12svh,148px)}
-.wine-browser{text-align:center;width:100%;position:relative}
+.wine-browser{touch-action:pan-y pinch-zoom;user-select:none;text-align:center;width:100%;position:relative}
 .cellar-window{height:clamp(340px,73svh,70vw);container-type:size;position:relative;overflow:hidden;isolation:isolate}
 .vault{position:absolute;inset:0;pointer-events:none;opacity:var(--draw,1);
  mask-image:radial-gradient(ellipse at 50% 30%,transparent calc(var(--rise,0)*110% - 35%),black calc(var(--rise,0)*110%))}
@@ -10,7 +10,7 @@
  letter-spacing:-.047em;line-height:1.2;opacity:var(--draw,1);translate:0 calc(var(--rise,0)*26px)}
 .pour,.decant{position:absolute;left:50%;bottom:7%;width:min(132cqh,118vw);height:auto;max-width:none;
  aspect-ratio:3/2;translate:-50% 0;opacity:calc(1 - var(--late,0));pointer-events:none}
-.wine-gesture{position:absolute;inset:22% 24% 10%;touch-action:pan-y;border-radius:20%}
+.wine-gesture{position:absolute;inset:22% 24% 10%;touch-action:pan-y pinch-zoom;border-radius:20%}
 .cellar-copy{position:relative;margin:-2.3svh auto 0;width:100%;padding-top:.15svh}
 .bottle-caption{display:grid;grid-template-columns:100%;align-items:center;position:relative;width:94%;margin-inline:auto}
 .bottle-caption>div{grid-area:1/1;visibility:hidden}
@@ -19,10 +19,10 @@
 .bottle-caption .maker{font:italic 400 clamp(1.15rem,min(2.05vw,3.2svh),2.6rem)/1.31 var(--serif);margin-top:.11em;letter-spacing:-.02em}
 @keyframes serve-caption{from{opacity:0;transform:translateY(.58em)}}
 .wine-rail{--pitch:13.9vw;--size:clamp(92px,min(14vw,15.4svh),259px);position:relative;isolation:isolate;overflow:clip;
- margin-top:.56svh;height:calc(var(--size) + 28px);cursor:grab;touch-action:pan-y;user-select:none}
+ margin-top:.56svh;height:calc(var(--size) + 28px);cursor:grab;touch-action:pan-y pinch-zoom;user-select:none}
 .wine-rail:before{content:"";position:absolute;inset:auto 0 17px;height:7px;opacity:.53;background:var(--ink-rule) center/100% 100% no-repeat;z-index:-1}
 .bottle-slot{position:absolute;left:50%;bottom:0;display:grid;align-items:end;justify-items:center;transform-origin:50% calc(100% - 21px);
- width:var(--pitch);padding:4px 0 20px;touch-action:pan-y}
+ width:var(--pitch);padding:4px 0 20px;touch-action:pan-y pinch-zoom}
 .bottle-slot img{height:var(--size);width:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(3px 4px 2px #48280b35);
  transition:translate .5s var(--ease);pointer-events:none}
 .wine-rail:active,.wine-rail:active button{cursor:grabbing}

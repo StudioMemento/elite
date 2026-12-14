@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { usePageSwipe } from "@/lib/useSwipe";
 import { useLenis } from "lenis/react";
 
 import { category, dataSet, dishDescription, dishName, local, type Language } from "@/lib/locale";
@@ -29,10 +30,10 @@ export function cartaSelection(hash:string):Selection|undefined {
 
 export function FullMenu({lang}:{lang:Language}){
   const [selection,setSelection]=useState<Selection>(()=>cartaSelection(location.hash)??{group:0,dish:0});
-  const [turn,setTurn]=useState<{from:Selection;dir:number;serial:number}|null>(null);
+  const [turn,setTurn]=useState<{from:Selection;dir:number;serial:number;single:boolean}|null>(null);
   const tabs=useRef<Array<HTMLButtonElement|null>>([]);
   const dishRefs=useRef<Array<HTMLButtonElement|null>>([]);
-  const touch=useRef<{x:number;y:number;plate:boolean}|null>(null);
+  const book=useRef<HTMLDivElement>(null);
   const still=!!useReducedMotion();
   const table=useRef<HTMLElement>(null);
   const {scrollYProgress}=useScroll({target:table,offset:["start end","end start"]});
@@ -63,15 +64,18 @@ export function FullMenu({lang}:{lang:Language}){
     if(lenis)lenis.scrollTo(layoutY(el),{immediate:still,duration:.46});
     else window.scrollTo({top:layoutY(el),behavior:still?"instant":"smooth"});
   };
-  const choose=(g:number,n:number,dir=1,categoryLink=false)=>{
-    frameBook();
+  const choose=(g:number,n:number,dir=1,categoryLink=false,reframe=true)=>{
+    if(reframe)frameBook();
     if(g===group&&n===dish)return;
-    setTurn(!still&&g!==group?{from:selection,dir,serial:performance.now()}:null);
+    setTurn(!still&&g!==group?{from:selection,dir,serial:performance.now(),single:matchMedia("(max-width:800px),(max-aspect-ratio:4/5)").matches}:null);
     setSelection({group:g,dish:n});
     history.replaceState(history.state,"","#"+(categoryLink?ids[g]:"carta-"+groups[g].items[n].id));
   };
   const page=(dir:number)=>choose(wrap(group+dir,groups.length),0,dir,true);
-  const nextDish=(dir:number)=>choose(group,wrap(dish+dir,items.length),dir);
+  usePageSwipe(book,(dir,origin)=>{
+    if(origin.closest(".illustrated"))choose(group,wrap(dish+dir,items.length),dir,false,false);
+    else choose(wrap(group+dir,groups.length),0,dir,true,false);
+  },(origin,node)=>node.querySelector<HTMLElement>(".spine>.folio "+(origin.closest(".illustrated")?".plate-stage":".dish-index")),still);
   useEffect(()=>{
     const sync=()=>{const sel=cartaSelection(location.hash);if(sel){setTurn(null);setSelection(sel)}};
     window.addEventListener("hashchange",sync);window.addEventListener("elite:navigate",sync);
@@ -129,17 +133,13 @@ export function FullMenu({lang}:{lang:Language}){
     </div>;
   };
   return <section ref={table} className="full-carta" data-chapter="book" id="carta" tabIndex={-1} aria-labelledby="carta-title">
-    <motion.div className="book" data-form="book" data-lustre="" style={still?undefined:{rotate,scale,rotateX:tilt,transformPerspective:1500}} onTouchStart={e=>{touch.current=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY,plate:!!(e.target as Element).closest(".illustrated")}:null}}
-        onTouchCancel={()=>{touch.current=null}}
-        onTouchEnd={e=>{const origin=touch.current;touch.current=null;if(!origin || !e.changedTouches.length)return;
-          const dx=e.changedTouches[0].clientX-origin.x,dy=e.changedTouches[0].clientY-origin.y;
-          if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)*1.5)(origin.plate?nextDish:page)(dx<0?1:-1);}}>
+    <motion.div className="book" data-form="book" data-lustre="" style={still?undefined:{rotate,scale,rotateX:tilt,transformPerspective:1500}} ref={book}>
       <div className="spine">
         {spread(selection)}
         {turn&&!still&&<div className={"turning"+(turn.dir<0?" back":"")} key={turn.serial} inert aria-hidden="true">
-          <div className="waiting">{spread(turn.from,true)}</div>
+          {!turn.single&&<div className="waiting">{spread(turn.from,true)}</div>}
           <div className="sheet" onAnimationEnd={e=>{if(e.target===e.currentTarget)setTurn(null)}}>
-            <div className="recto">{spread(turn.from,true)}</div><div className="verso">{spread(selection,true)}</div>
+            <div className="recto">{spread(turn.from,true)}</div>{!turn.single&&<div className="verso">{spread(selection,true)}</div>}
           </div>
         </div>}
       </div>

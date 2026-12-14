@@ -12,7 +12,7 @@
 .philosophy h3{font-size:clamp(3.35rem,6.15vw,8rem);margin-bottom:clamp(20px,2.52vw,50px)}
 .philosophy i,.events-copy i{display:block;color:var(--gold)}
 .philosophy p,.events-copy p{max-width:40ch}
-.event-picture{aspect-ratio:1.21;border-radius:48% 48% 48% 48% / 49% 49% 49% 49%}
+.event-picture{touch-action:pan-y pinch-zoom;user-select:none;cursor:grab;aspect-ratio:1.21;border-radius:48% 48% 48% 48% / 49% 49% 49% 49%}
 .event-album img{object-position:58% 50%}
 .chapter-art{width:clamp(124px,12vw,250px);margin-bottom:22px;color:var(--gold)}
 .events-copy h2{margin-bottom:24px;font-size:clamp(3.2rem,6.8vw,8.6rem)}

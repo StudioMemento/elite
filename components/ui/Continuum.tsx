@@ -1,7 +1,7 @@
 import {followScroll} from "@/lib/timeline";
 import { useLayoutEffect, useRef } from "react";
 import { useReducedMotion } from "framer-motion";
-import { pagePosition } from "@/lib/continuity";
+import { pagePosition, pageHeight, watchViewport } from "@/lib/continuity";
 import { clamp,ease } from "@/lib/scene";
 import { brush, cubic, type Brush, type Dye } from "@/lib/pigment";
 import { CopperTrail } from "./Atelier";
@@ -85,7 +85,7 @@ export function Continuum(){
       }
     };
     const measure=()=>{
-      h=window.innerHeight;width=document.documentElement.clientWidth;
+      h=pageHeight();width=document.documentElement.clientWidth;
       const mid=mast.offsetHeight*.5;
       underInk=Array.from(document.querySelectorAll<HTMLElement>(".panorama,.villa-album,.chef-stage"),el=>{
         const {top,height}=pagePosition(el);
@@ -140,13 +140,13 @@ export function Continuum(){
     observer.observe(document.body);
     measure();
     const detach=followScroll(paint);
-    window.addEventListener("resize",measure);
+    const unwatch=watchViewport(measure);
     window.addEventListener("pageshow",measure);
     return ()=>{
       observer.disconnect();proximity.disconnect();paper.dispose();script.release();
       strokes.forEach(s=>s.line?.dispose());
       detach();
-      window.removeEventListener("resize",measure);
+      unwatch();
       window.removeEventListener("pageshow",measure);
     };
   },[reduced]);

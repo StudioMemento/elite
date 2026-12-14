@@ -18,3 +18,22 @@ export function layoutY(el:HTMLElement){
   const clearBottom=Math.max(58,innerHeight*.102);
   return Math.max(start,Math.min(top-inset-12,top+height+clearBottom-innerHeight));
 }
+
+// The hero is sized in svh. Use its stable height on touch devices so that
+// hiding the browser toolbar does not retime every chapter in mid-gesture.
+export function pageHeight(){
+  if(!navigator.maxTouchPoints)return window.innerHeight;
+  const hero=document.querySelector<HTMLElement>(".prologue-stage");
+  return hero?.offsetHeight||window.innerHeight;
+}
+export function watchViewport(fn:()=>void){
+  let width=window.innerWidth,height=pageHeight();
+  const resize=()=>{
+    const w=window.innerWidth,h=pageHeight();
+    if(w===width&&h===height)return;
+    width=w;height=h;
+    fn();
+  };
+  window.addEventListener("resize",resize);
+  return ()=>window.removeEventListener("resize",resize);
+}

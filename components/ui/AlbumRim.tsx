@@ -1,10 +1,10 @@
-import { useId } from "react";
+import { memo, useId } from "react";
 import { leaf } from "@/lib/gilding";
 import { ease, mix } from "@/lib/math";
 
 // All four cuts share one register. Only the two upper corners change
 // curvature; the paper and the bottom edge remain under the photograph.
-export function AlbumRim(){
+export const AlbumRim=memo(function AlbumRim(){
   const id="arch-"+useId().replace(/:/g,"");
   const metal="url(#"+id+")";
   return <svg className="album-rim" fill="none" aria-hidden="true" focusable="false" strokeLinecap="round" strokeLinejoin="round">
@@ -22,7 +22,7 @@ export function AlbumRim(){
     <path pathLength={1} stroke={metal} strokeWidth=".92"/>
     <path pathLength={1} stroke="#ffe0a2" strokeWidth="1.55" strokeDasharray=".115 1.15"/>
   </svg>;
-}
+});
 
 const f=(n:number)=>Math.round(n*100)/100;
 const k=.55228475;
